@@ -532,7 +532,6 @@
               <select id="regionSel" aria-label="Region"></select>
             </div>
           </div>
-          <div class="chips" id="seriesChips" role="group" aria-label="Series"></div>
           <div class="sort-row">
             <span><span class="n" id="resultCount"></span> <span data-i18n="storiesWord">stories</span></span>
             <span aria-hidden="true">·</span>
@@ -595,6 +594,7 @@
           <h2 data-i18n="accountTitle">Your account</h2>
           <div id="accountBody"></div>
           <div id="adminBody"></div>
+          <p class="sub" id="appVersionAccount" hidden style="margin-top:12px;"></p>
         </div>
         <div class="panel">
           <h2 data-i18n="profileTitle">Your profile</h2>
@@ -658,6 +658,7 @@
         <div class="brand">Ape<b>x</b></div>
         <p data-i18n="footerText">Every story on Apex comes from a real published article — tap any story to read our summary and open the original at the source. Story summaries are written by Apex from the linked reporting; headlines and facts belong to their publishers.</p>
         <p><button class="share-btn" type="button" data-goto="sources"><span data-i18n="sourcesTitle">Our sources</span> →</button></p>
+        <p id="appVersionFooter" hidden></p>
       </footer>
     </main>
 
@@ -1739,14 +1740,13 @@
     }
 
     /* ---------- filters / views state ---------- */
-    var curSeries = "All", curRegion = "All", curQuery = "", calSeries = "All", currentReader = null, currentView = "news";
-    function filtersActive(){ return curSeries!=="All" || curRegion!=="All" || curQuery.trim()!==""; }
+    var curRegion = "All", curQuery = "", calSeries = "All", currentReader = null, currentView = "news", standingsOpen = false;
+    function filtersActive(){ return curRegion!=="All" || curQuery.trim()!==""; }
     function filteredStories(){
       var q = curQuery.trim().toLowerCase();
       return STORIES.filter(function(s){
         if(s.archived) return false;
-        if(curSeries!=="All" && s.series!==curSeries) return false;
-        if(curSeries==="All" && !newsOn(s.series)) return false;
+        if(!newsOn(s.series)) return false;
         if(curRegion!=="All" && s.region!==curRegion) return false;
         if(q){ var hay = (s.title + " " + s.body.join(" ") + " " + s.source + " " + s.series).toLowerCase(); if(hay.indexOf(q) < 0) return false; }
         return true;
@@ -1783,8 +1783,7 @@
       var q = curQuery.trim().toLowerCase();
       var list = STORIES.filter(function(s){
         if(!s.archived) return false;
-        if(curSeries!=="All" && s.series!==curSeries) return false;
-        if(curSeries==="All" && !newsOn(s.series)) return false;
+        if(!newsOn(s.series)) return false;
         if(curRegion!=="All" && s.region!==curRegion) return false;
         if(q){ var hay = (s.title + " " + s.body.join(" ") + " " + s.source + " " + s.series).toLowerCase(); if(hay.indexOf(q) < 0) return false; }
         return true;
@@ -1840,11 +1839,11 @@
       var tg = $("spotToggle");
       if(tg) tg.addEventListener("click", function(){ state.spotOpen = !state.spotOpen; saveState(); renderSpotlight(); });
       var fsb = $("fullStandingsBtn");
-      if(fsb) fsb.addEventListener("click", function(){ setSeriesFilter("F1 Academy"); var el = $("standingsSlot"); if(el) el.scrollIntoView({ behavior:"smooth", block:"start" }); });
+      if(fsb) fsb.addEventListener("click", function(){ standingsOpen = true; renderStandings(); var el = $("standingsSlot"); if(el) el.scrollIntoView({ behavior:"smooth", block:"start" }); });
     }
     function renderStandings(){
       var slot = $("standingsSlot");
-      if(curSeries!=="F1 Academy" || currentView!=="news"){ slot.innerHTML = ""; return; }
+      if(!standingsOpen || currentView!=="news"){ slot.innerHTML = ""; return; }
       var dRows = ACADEMY_STANDINGS.drivers.map(function(r){
         return '<tr' + (r[0]===1 ? ' class="champ"' : '') + '><td class="pos">' + r[0] + '</td><td>' + esc(r[1]) + (r[0]===1 ? '<span class="champ-badge">' + esc(t("championWord")) + '</span>' : '') + '</td><td class="team">' + esc(r[2]) + '</td><td class="pts">' + r[3] + '</td></tr>';
       }).join("");
@@ -1856,18 +1855,13 @@
         '<div><h3>' + esc(t("teamsStandings")) + '</h3><table class="stand"><tbody>' + tRows + '</tbody></table></div></div></div>';
     }
     function renderChips(){
-      var newsList = SERIES.filter(function(s){ return s==="All" || STORIES.some(function(x){ return x.series===s; }); });
       var calList = SERIES.filter(function(s){ return s==="All" || CALENDAR.some(function(x){ return x.series===s; }); });
-      $("seriesChips").innerHTML = newsList.map(function(s){
-        return '<button class="chip" data-series="' + esc(s) + '" aria-pressed="' + (curSeries===s) + '">' + esc(s) + '</button>';
-      }).join("");
       $("calChips").innerHTML = calList.map(function(s){
         return '<button class="chip" data-calseries="' + esc(s) + '" aria-pressed="' + (calSeries===s) + '">' + esc(s) + '</button>';
       }).join("");
       var reg = $("regionSel");
       reg.innerHTML = REGIONS.map(function(r){ return '<option value="' + esc(r) + '"' + (curRegion===r ? " selected" : "") + '>' + esc(r==="All" ? "All regions" : r) + '</option>'; }).join("");
     }
-    function setSeriesFilter(s){ curSeries = s; renderChips(); renderHero(); renderSpotlight(); renderGrid(); }
     </script>
     <script>
     /* ============ Global expansion (1 Dec 2026): the full worldwide directory.
@@ -2648,8 +2642,6 @@
         else if(pv === "bikes") state.profile.newsSeries = SERIES_CATS[2][1].slice();
         saveState(); renderProfile(); renderHero(); renderSpotlight(); renderGrid(); noteSaved(); return;
       }
-      var chip = ev.target.closest("[data-series]");
-      if(chip){ setSeriesFilter(chip.getAttribute("data-series")); return; }
       var cchip = ev.target.closest("[data-calseries]");
       if(cchip){ calSeries = cchip.getAttribute("data-calseries"); renderChips(); renderCalendar(); return; }
       var pk = ev.target.closest("[data-pick-series],[data-pick-team],[data-pick-driver]");
@@ -3259,6 +3251,30 @@
     } else {
       renderAccount();
     }
+    </script>
+    <script>
+    /* App version, shown only when the page runs inside the Android app.
+       The version string comes from the app shell through the ApexNative
+       bridge (getAppVersion) — it is never hard-coded in this page. On the
+       website (no ApexNative, or the method missing) nothing extra shows. */
+    (function(){
+      function showAppVersion(){
+        try{
+          if(!window.ApexNative || typeof window.ApexNative.getAppVersion !== "function") return;
+          var v = window.ApexNative.getAppVersion();
+          if(v === null || v === undefined) return;
+          v = String(v).trim();
+          if(!v) return;
+          var label = "App version " + v;
+          ["appVersionFooter", "appVersionAccount"].forEach(function(id){
+            var el = document.getElementById(id);
+            if(el){ el.textContent = label; el.hidden = false; }
+          });
+        }catch(e){ /* Bridge unavailable — stay silent. */ }
+      }
+      showAppVersion();
+      window.addEventListener("load", showAppVersion);
+    })();
     </script>
   </body>
 </html>
