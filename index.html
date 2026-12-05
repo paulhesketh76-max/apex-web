@@ -3486,13 +3486,10 @@
         if(q){ var hay = (s.title + " " + s.body.join(" ") + " " + s.source + " " + s.series).toLowerCase(); if(hay.indexOf(q) < 0) return false; }
         return true;
       }).sort(function(a,b){
-        /* Biggest stories first on the front page: Premium stories lead,
-           then newest-first by date within each group. Same-date ties are
-           broken by recency of addition: a story added to the feed later
-           (later in STORIES) is the newer story and leads. */
-        var pa = (a.premium || PREMIUM_IDS.indexOf(a.id) >= 0) ? 0 : 1;
-        var pb = (b.premium || PREMIUM_IDS.indexOf(b.id) >= 0) ? 0 : 1;
-        if(pa !== pb) return pa - pb;
+        /* Front page: Premium and free stories mixed together, newest
+           first by date. Same-date ties are broken by recency of
+           addition: a story added to the feed later (later in STORIES)
+           is the newer story and leads. */
         if(a.date !== b.date) return a.date < b.date ? 1 : -1;
         return STORIES.indexOf(b) - STORIES.indexOf(a);
       });
