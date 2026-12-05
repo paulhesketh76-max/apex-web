@@ -4162,9 +4162,8 @@
         var pb = (b.premium || PREMIUM_IDS.indexOf(b.id) >= 0) ? 0 : 1;
         if(pa !== pb) return pa - pb;
         if(a.date !== b.date) return a.date < b.date ? 1 : -1;
-        /* Same-date tie-break: most recently added story leads, so the
-           newest Premium story is the hero. */
-        return STORIES.indexOf(b) - STORIES.indexOf(a);
+        /* Same-date tie-break: the feed is newest-first, so the story earlier in STORIES is the newer one and leads. */
+        return STORIES.indexOf(a) - STORIES.indexOf(b);
       });
       var s = cand[0];
       if(!s){ slot.innerHTML = ""; return; }
@@ -4658,8 +4657,12 @@
           { name:"Free Practice 2", iso:"2026-12-04T17:00:00+04:00",
             result:{ story:"f1-abu-dhabi-fp2-norris", note:"Under the floodlights, in the conditions the race will run in. Verstappen was quicker on the long runs — a 1:29.510 average against Norris's 1:29.802.",
               rows:[[1,"Lando Norris","McLaren","1:25.178"],[2,"Max Verstappen","Red Bull Racing","+0.141"],[3,"George Russell","Mercedes","+0.592"]] } },
-          { name:"Free Practice 3", iso:"2026-12-05T14:30:00+04:00" },
-          { name:"Qualifying", iso:"2026-12-05T18:00:00+04:00" },
+          { name:"Free Practice 3", iso:"2026-12-05T14:30:00+04:00",
+            result:{ story:"f1-norris-tops-final-practice-abu-dhabi", note:"Norris was the only driver into the 1:24s in the final practice session of the season. Russell was second despite a spin at the final corner, from which he continued undamaged.",
+              rows:[[1,"Lando Norris","McLaren","1:24.902"],[2,"George Russell","Mercedes","+0.160"],[3,"Oscar Piastri","McLaren","+0.202"]] } },
+          { name:"Qualifying", iso:"2026-12-05T18:00:00+04:00",
+            result:{ story:"f1-hadjar-maiden-pole-abu-dhabi", note:"Hadjar's maiden pole — he topped all three segments and was the first driver all weekend into the 1:23s. Verstappen qualified fourth, Norris only seventh.",
+              rows:[[1,"Isack Hadjar","Red Bull Racing","1:23.956"],[2,"Kimi Antonelli","Mercedes","+0.117"],[3,"George Russell","Mercedes","+0.164"]] } },
           { name:"Race — 58 laps", iso:"2026-12-06T17:00:00+04:00" }
         ],
         stats:{
