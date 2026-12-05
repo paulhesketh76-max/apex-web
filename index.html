@@ -3538,11 +3538,11 @@
         return true;
       }).sort(function(a,b){
         /* Front page: Premium and free stories mixed together, newest
-           first by date. Same-date ties are broken by recency of
-           addition: a story added to the feed later (later in STORIES)
-           is the newer story and leads. */
+           first by date. Same-date ties keep the live feed's order:
+           the feed is newest-first, so the story earlier in STORIES
+           is the newer one and leads. */
         if(a.date !== b.date) return a.date < b.date ? 1 : -1;
-        return STORIES.indexOf(b) - STORIES.indexOf(a);
+        return STORIES.indexOf(a) - STORIES.indexOf(b);
       });
     }
     function forYou(s){ return state.profile.series.indexOf(s.series) >= 0; }
