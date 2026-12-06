@@ -4129,6 +4129,28 @@
         body:["Standard Chartered and F1 Academy have launched 'Drive Further', a multi-year financial skills initiative to help female drivers navigate the financial and commercial side of a motorsport career. It combines virtual learning, in-person workshops and individual support, with training on financial planning, budgeting, sponsorship and investment — including an in-person workshop during Round 5 in Austin."] }
     );
 
+    /* ============ Refresh, 6 Dec 2026 ============
+       Two verified FIA Formula 3 driver announcements for the 2027
+       season, both from FIA Formula 3 and both free (not Premium):
+       Salim Hanna's first full campaign with Campos Racing
+       (2026-11-26) and PREMA Racing confirming Martin Molnár
+       (2026-11-24). Photos are the F3 fallback image. Standings,
+       calendars and the archive cutoff (2026-11-20) are unchanged. */
+    STORIES.push(
+      { id:"f3-hanna-campos-2027", series:"F3", champ:"F3", region:"Europe", date:"2026-11-26", source:"FIA Formula 3", lang:"en", premium:false,
+        url:"https://www.fiaformula3.com/en/latest/article/hanna-aiming-to-fight-at-the-top-in-first-full-campaign-with-campos.2q7tkZR5CB93wsOGJ3IU2Q",
+        title:"Hanna aiming to fight ‘at the top’ in first full campaign with Campos",
+        img:"https://paulhesketh76-max.github.io/apex-data/img/fallback-f3-9b8cc1fba33c.jpg", imgAlt:"A Formula 3 single-seater on track",
+        body:["Colombian driver Salim Hanna will contest his first full FIA Formula 3 season in 2027 with Campos Racing, having already raced two rounds for the team this year in Spielberg and Budapest. The Ferrari Driver Academy member finished seventh in the Formula Regional European Championship with four podiums including one win.",
+        "Hanna said he is very excited to join the reigning champions and will race alongside Ernesto Rivera and Mattia Colnaghi, both returning for second seasons. His goal is to learn quickly and fight at the front."] },
+      { id:"f3-molnar-prema-2027", series:"F3", champ:"F3", region:"Europe", date:"2026-11-24", source:"FIA Formula 3", lang:"en", premium:false,
+        url:"https://www.fiaformula3.com/en/latest/article/prema-racing-confirms-martin-molnar-for-2027-f3-campaign.5xfRwTy2rH7d8kUj3BWXLJ",
+        title:"PREMA Racing confirms Martin Molnár for 2027 F3 campaign",
+        img:"https://paulhesketh76-max.github.io/apex-data/img/fallback-f3-9b8cc1fba33c.jpg", imgAlt:"A Formula 3 car at speed on a circuit",
+        body:["PREMA Racing has confirmed Hungarian driver Martin Molnár will step up to FIA Formula 3 with the team in 2027, making his full race debut in the championship after testing for the team in post-season testing at Barcelona and Jerez.",
+        "Molnár, who finished third in British F4 in 2025 and took seven GB3 podiums in 2026, said he can’t wait to race alongside Formula 1. PREMA team principal Stephan Mitas said Molnár made a strong impression in testing."] }
+    );
+
     /* Archive cutoff stays at 2026-11-20 — kept, never deleted, and
        nothing new crosses the line this run. */
     STORIES.forEach(function(s){ if(s.date <= "2026-11-20") s.archived = true; });
