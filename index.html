@@ -4267,6 +4267,53 @@
         "'I am very excited to start a new journey in my career,' said Fenestraz. 'It's a new style of racing for me, but I am hugely motivated and looking forward to it.'"] }
     );
 
+    /* ============ 30-minute refresh, 6 Dec 2026 (02:28 GMT) ============
+       Four new verified stories, all free (none Premium), so
+       PREMIUM_IDS is unchanged and Premium stays at exactly 10
+       live stories; the front-page hero is untouched: Gary
+       Anderson's verdict on Mercedes' flip-flop rear wing (The
+       Race) and Fernando Alonso's brutal Aston Martin prediction
+       (PlanetF1) and Laurent Mekies on Verstappen's discomfort
+       with the new engine rules (RacingNews365), all dated
+       2026-12-05, plus Nikola Tsolov aiming to race without
+       regrets in the Abu Dhabi F2 finale (FIA Formula 2,
+       2026-12-04). Photos are the series fallback images.
+       Standings and calendars are unchanged. Archive cutoff
+       stays at 2026-11-21: all four stories are dated
+       2026-12-04 or later, so nothing crosses the line. */
+    STORIES.push(
+      { id:"f1-mercedes-flip-flop-wing-anderson-verdict", series:"F1", champ:"F1", region:"Europe", date:"2026-12-05", source:"The Race", lang:"en", premium:false,
+        url:"https://www.the-race.com/formula-1/mercedes-revolving-rear-wing-f1-gary-anderson-verdict/",
+        title:"Gary Anderson's verdict on Mercedes flip-flop wing",
+        img:"https://paulhesketh76-max.github.io/apex-data/img/fallback-f1-0ff8e12cc2b4.jpg", imgAlt:"Formula 1 cars on the Yas Marina circuit at night",
+        body:["Mercedes has joined Formula 1's 'flip-flop' rear wing club, running its own version of the rotating rear wing in first practice for the Abu Dhabi Grand Prix, with reserve driver Frederik Vesti at the wheel of George Russell's car. The wing rotates the rear-wing flap between a cornering mode and a straight-line mode under the 2026 active-aero rules, and Mercedes ran it as a prototype for next year, removing it before qualifying and the race.",
+        "Technical director James Allison said Mercedes spent much of the year believing the FIA would ban the concept for 2027, so it did not invest in it. 'But it's here to stay, so this is a bit of a prototype for next year,' he said.",
+        "Gary Anderson's verdict is that Mercedes has the smallest frontal area of the teams running the concept, and that it rotates the flap in the same direction as Ferrari, which pioneered the idea in pre-season testing — increasing the angle of attack as it rotates into corner mode and reducing the risk of airflow separation. Like Ferrari, Mercedes hides the actuators inside the endplates for a tidier solution. Anderson notes Red Bull has the biggest opening in straight mode, but that the gains are likely diminishing relative to opening size — and that copying Ferrari's system means at best playing catch-up.",
+        "The FIA tightened the active-aero rules in October, cutting the allowed straight-to-corner transition time from 400 to 300 milliseconds for 2027 — one reason Mercedes' wing is built to the 2027 regulations."] },
+      { id:"f2-tsolov-no-regrets-abu-dhabi", series:"F2", champ:"F2", region:"Europe", date:"2026-12-04", source:"FIA Formula 2", lang:"en", premium:false,
+        url:"https://www.fiaformula2.com/en/latest/article/tsolov-aiming-to-race-without-regrets-after-mixed-qualifying-session-in-abu-dhabi.55Ehm4AWVDwDTnPa4eOa4c",
+        title:"Tsolov aiming to race without 'regrets' after 'mixed' Qualifying session in Abu Dhabi",
+        img:"https://paulhesketh76-max.github.io/apex-data/img/fallback-f2-4ca46a0ab76d.jpg", imgAlt:"A Formula 2 car racing at Yas Marina",
+        body:["Nikola Tsolov had 'mixed feelings' about qualifying seventh for the Abu Dhabi Formula 2 finale, more than six tenths away from polesitter Freddie Slater, with his title rival Alexander Dunne third on the grid. Tsolov trails Dunne by six points — 213 to 219 — going into the final two races of the season.",
+        "'It's mixed feelings because I'm quite satisfied with myself and generally with the laps I did,' Tsolov said. 'I'm a bit disappointed with the end result itself, but if there was no result and I would just look at the job I've done and how the car felt, I would be quite happy.'",
+        "The Campos Racing driver starts fourth in Saturday's Sprint Race, with Dunne eighth, and says he is more confident about the races than qualifying. 'The races are very different to be honest, so I'm more confident about the races because usually it's where we're stronger at,' he said. 'Luckily, it's a track that you can overtake a little bit more, so I'll be looking forward to some nice races.' His aim for the weekend: 'leaving here without any regrets is what we want to do.'"] },
+      { id:"f1-alonso-brutal-prediction-aston-martin", series:"F1", champ:"F1", region:"Europe", date:"2026-12-05", source:"PlanetF1", lang:"en", premium:false,
+        url:"https://www.planetf1.com/news/fernando-alonso-brutal-prediction-aston-martin",
+        title:"Fernando Alonso offers brutal prediction to end bleak Aston Martin campaign",
+        img:"https://paulhesketh76-max.github.io/apex-data/img/fallback-f1-0ff8e12cc2b4.jpg", imgAlt:"An Aston Martin Formula 1 car at Yas Marina",
+        body:["Fernando Alonso conceded that 'nothing' is possible for Aston Martin at the Abu Dhabi Grand Prix, as an awful campaign for the team approaches its end. Asked what he can expect from the weekend, the two-time champion said: 'Nothing. 24th race or 23rd. So, the same as the other 22.'",
+        "Alonso ended his final Friday of the season in 18th place, over two seconds off the pace and in a position that would see him eliminated in the first phase of qualifying, while team-mate Lance Stroll — who was handed a reprimand for impeding Oscar Piastri — was slowest.",
+        "Alonso has escaped Q1 only four times this year, and 2026 is likely to go down as his biggest disappointment to date, after a campaign that began with hopes of podiums and even race wins. Both he and Stroll sat out FP1, with Jak Crawford and former McLaren driver Stoffel Vandoorne taking to the track instead."] },
+      { id:"f1-mekies-verstappen-engine-rules-uncomfortable", series:"F1", champ:"F1", region:"Europe", date:"2026-12-05", source:"RacingNews365", lang:"en", premium:false,
+        url:"https://racingnews365.com/red-bull-share-severe-doubts-that-made-max-verstappen-extremely-uncomfortable",
+        title:"Red Bull share severe doubts that made Max Verstappen 'extremely uncomfortable'",
+        img:"https://paulhesketh76-max.github.io/apex-data/img/fallback-f1-0ff8e12cc2b4.jpg", imgAlt:"A Red Bull Formula 1 car at Yas Marina",
+        body:["Red Bull team principal Laurent Mekies has revealed that Max Verstappen was 'extremely uncomfortable' with Formula 1's new engine rules at the start of the 2026 season — and that the four-time world champion 'said out loud what everyone else was thinking' with his fierce early criticism of them.",
+        "During pre-season testing Verstappen branded the new 50:50 power-output engines 'Formula E on steroids' and 'anti-racing', and after a tough start to the season, including a DNF in China, he indicated he could retire from F1, such was his dissatisfaction with the rules package. 'The negative consequences were so significant that he considered a different path forward,' Mekies told AFP.",
+        "Mekies said Verstappen never wavered on staying, however: 'From our first conversation all the way through to the signing in August, he kept repeating: I want to continue with Red Bull.' Verstappen agreed a new contract extending his stay beyond 2028 during the summer, and the rules will be tweaked for 2027 and 2028 to increase fuel flow and add combustion power while removing battery power.",
+        "Verstappen and Red Bull rallied in the second half of the season, with four wins in six races, including a first win in Singapore, where he also claimed Sprint honours, and he has secured second place in the drivers' championship — his eighth consecutive top-three finish since 2019."] }
+    );
+
     var currentSeriesPage = null;
     var LOCK_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg>';
     function isPremium(s){ return !!s.premium; }
