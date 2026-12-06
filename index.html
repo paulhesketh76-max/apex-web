@@ -1494,7 +1494,7 @@
     };
 
     /* Premium: the latest breaking and biggest stories — about 3% of the edition. */
-    var PREMIUM_IDS = ["f1-hadjar-maiden-pole-abu-dhabi","f2-abu-dhabi-sprint-beganovic-wins","f1-norris-tops-final-practice-abu-dhabi","f1-budkowski-wolff-cadillac-ownership","nascar-dodge-charger-srt-reveal","f1-button-hamilton-ferrari-politics","grassroots-snowball-derby-qualifying","f1-hamilton-leclerc-can-do-better","f1-redbull-surprised-mclaren-pace","grassroots-pierce-gateway-dirt-nationals-2026","grassroots-ledford-gateway-modified-2026","f1-brown-cadillac-twg-criticism"];
+    var PREMIUM_IDS = ["f1-hadjar-maiden-pole-abu-dhabi","f2-abu-dhabi-sprint-beganovic-wins","f1-norris-tops-final-practice-abu-dhabi","f1-budkowski-wolff-cadillac-ownership","nascar-dodge-charger-srt-reveal","f1-button-hamilton-ferrari-politics","grassroots-snowball-derby-qualifying","f1-hamilton-leclerc-can-do-better","f1-redbull-surprised-mclaren-pace","grassroots-pierce-gateway-dirt-nationals-2026","grassroots-ledford-gateway-modified-2026","f1-brown-cadillac-twg-criticism","f2-dunne-crowned-champion-abu-dhabi"];
     STORIES.forEach(function(s){ if(PREMIUM_IDS.indexOf(s.id) >= 0) s.premium = true; });
     /* ============ Evening refresh, 1 Dec 2026 ============
        New stories checked against the existing feed by source URL and
@@ -4592,6 +4592,25 @@
         body:["McLaren have given an update on GianPiero Lambiase's move from Red Bull, confirming the former race engineer will join as Chief Racing Officer and lead the team's racing activities when he arrives, while dismissing rumours around the switch as 'fake news'.",
         "Team principal Andrea Stella said Lambiase — Max Verstappen's race engineer since 2016 and a four-time title winner with him — will help him share the workload of running the team: 'GP will join to help me, leading racing,' Stella said. CEO Zak Brown added the two teams have a plan for the transition 'that we'll share in due course, but not yet.'",
         "Lambiase's final race as Verstappen's engineer is Sunday's Abu Dhabi Grand Prix, with Tom Hart taking over full-time. The move was announced in April, with Lambiase due to join McLaren when his Red Bull contract expires in 2028."] }
+    );
+
+    /* ============ Breaking story, 6 Dec 2026 ============
+       Alex Dunne crowned F2 champion in the Abu Dhabi Feature Race
+       (RacingNews365, published 6 Dec 2026 at 09:30 GMT). Marked
+       Premium, with its id added to PREMIUM_IDS; Premium becomes 13
+       of 433, about 3%, so no older Premium story is demoted. The F2
+       points table is NOT updated yet — the Feature Race was still
+       running when the title was decided, so the final points follow
+       with the race-result story on the next refresh. */
+
+    STORIES.push(
+      { id:"f2-dunne-crowned-champion-abu-dhabi", series:"F2", champ:"F2", region:"Europe", date:"2026-12-06", source:"RacingNews365", lang:"en", premium:true,
+        url:"https://racingnews365.com/alex-dunne-crowned-f2-champion-as-disaster-strikes-red-bull-rival",
+        title:"Alex Dunne crowned F2 champion as disaster strikes Red Bull rival",
+        img:"https://paulhesketh76-max.github.io/apex-data/img/fallback-f2-4ca46a0ab76d.jpg", imgAlt:"A Formula 2 car racing at Yas Marina",
+        body:["Alex Dunne is the 2026 FIA Formula 2 champion after title rival Nikola Tsolov was eliminated in a first-lap incident in the title-deciding Abu Dhabi Feature Race.",
+        "Tsolov started seventh, three points behind Dunne (223 to 220), but bogged down off the line and fell into the pack, where he was collected by Mari Boya at Turn 1, breaking the front suspension of his Campos car. Dunne started third.",
+        "Dunne becomes the 10th driver to win the Formula 2 title since the series was rebranded from GP2 in 2017, following Charles Leclerc, George Russell, Mick Schumacher, Oscar Piastri and Gabriel Bortoleto. The Feature Race itself was still running when the title was decided, so the race winner and final points will follow."] }
     );
 
     var currentSeriesPage = null;
