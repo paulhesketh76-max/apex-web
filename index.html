@@ -4331,6 +4331,21 @@
         body:["Turner Brown won the Allen Turner Snowflake 125 Pro Late Model race at Five Flags Speedway on Snowball Derby weekend, dominating from pole position. Brown led from the start, briefly lost the lead to Gabe Brown on lap 66, retook it on a restart with 54 laps to go by driving around the outside of Gabe Brown, and pulled away for the win."] }
     );
 
+    /* ============ 30-minute refresh, 6 Dec 2026 (02:56 GMT) ============
+       One new verified story (FIA Formula E), free (not Premium),
+       so PREMIUM_IDS is unchanged and Premium stays at exactly 10
+       stories; the front-page hero is untouched. The photo is the
+       Formula E fallback image. Standings and calendars are
+       unchanged. Archive cutoff stays at 2026-11-21: the story is
+       dated 2026-11-25, so nothing crosses the line. */
+    STORIES.push(
+      { id:"fe-lola-rookie-gamble-gen4", series:"Formula E", champ:"Formula E", region:"Europe", date:"2026-11-25", source:"FIA Formula E", lang:"en", premium:false,
+        url:"https://www.fiaformulae.com/en/news/interview/why-lola-bet-on-rookies-shwartzman-and-fittipaldi-for-gen4",
+        title:"Why Lola bet on rookies Shwartzman and Fittipaldi for GEN4",
+        img:"https://paulhesketh76-max.github.io/apex-data/img/fallback-formula-e-5ef7fc97ba78.jpg", imgAlt:"A Formula E car on a street circuit",
+        body:["Lola has gone all-rookie for Formula E's GEN4 era, pairing 2019 FIA Formula 3 champion and 2025 Indianapolis 500 polesitter Robert Shwartzman with 2026 Indy NXT runner-up Enzo Fittipaldi, grandson of two-time Formula 1 champion Emerson Fittipaldi. Team principal Mark Preston explained the thinking: with Lucas di Grassi retiring and the team wanting a younger generation, Lola chose two drivers with no Formula E race experience but proven adaptability. Shwartzman, who will also race for Peugeot in WEC in 2027, said the energy-management demands make Formula E very different from what he is used to, while Fittipaldi said the pair's friendship since their Ferrari Driver Academy days will help them develop the new Lola T004 together."] }
+    );
+
     var currentSeriesPage = null;
     var LOCK_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg>';
     function isPremium(s){ return !!s.premium; }
