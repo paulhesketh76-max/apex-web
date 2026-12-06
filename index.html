@@ -4087,6 +4087,48 @@
         "It also offers insight into the teams and leadership shaping F1 ACADEMY, including Managing Director Susie Wolff, and will stream on the ESPN App later this year."] }
     );
 
+    /* ============ Refresh, 6 Dec 2026 (00:10 GMT) ============
+       Five gap-fill stories missed by earlier runs, all verified
+       against trusted sources and all within the 14-day live
+       window: Peugeot quitting WEC and Citroën/Opel leaving
+       Formula E as Stellantis ends its factory programmes
+       (2026-11-23), Williams's minor 2025 cost cap breach, Skoda
+       considering a Rally1 kit for 2027, and Standard Chartered's
+       'Drive Further' initiative with F1 Academy (all
+       2026-11-25). None is Premium, so PREMIUM_IDS is unchanged
+       and Premium stays at exactly 10 live stories; the
+       front-page hero is untouched. Photos are the series
+       fallback images. Standings and calendars are unchanged.
+       Archive cutoff stays at 2026-11-20: the stories are dated
+       2026-11-23 and 2026-11-25, so nothing crosses the line. */
+    STORIES.push(
+      { id:"wec-peugeot-quits-stellantis-exit", series:"WEC", champ:"WEC", region:"Europe", date:"2026-11-23", source:"Autosport", lang:"en", premium:false,
+        url:"https://www.autosport.com/wec/news/peugeot-quits-wec-citroen-and-opel-to-wind-down-formula-e-programmes/10877231/",
+        title:"Peugeot quits WEC as Stellantis ends factory programmes",
+        img:"https://paulhesketh76-max.github.io/apex-data/img/fallback-wec-83f32945e2a6.jpg", imgAlt:"A Toyota GR010 Hybrid Hypercar",
+        body:["Stellantis has confirmed it will end its factory motorsport programmes, with Peugeot withdrawing from the FIA World Endurance Championship Hypercar class with immediate effect. The 9X8 programme ends after five seasons without a win, and Peugeot will not be on the 2027 WEC grid. Lancia's customer rally programme survives the cull, and Dodge's NASCAR programme is unaffected."] },
+      { id:"fe-stellantis-citroen-opel-exit", series:"Formula E", champ:"Formula E", region:"Europe", date:"2026-11-23", source:"RACER", lang:"en", premium:false,
+        url:"https://racer.com/2026/11/23/stellantis-confirms-closure-of-wec-formula-e-programs",
+        title:"Citroën and Opel to leave Formula E after Season 13",
+        img:"https://paulhesketh76-max.github.io/apex-data/img/fallback-formula-e-5ef7fc97ba78.jpg", imgAlt:"A Formula E car on a street circuit",
+        body:["Stellantis will wind down its Formula E programmes after Season 13, which ends in summer 2027. Citroën and the new Opel works entry will contest the first Gen4 season, then leave — so the 24-car grid could shrink to 20 unless replacements are found. Formula E chief executive Jeff Dodds said he was disappointed by the timing of the announcement."] },
+      { id:"f1-williams-cost-cap-breach-2025", series:"F1", champ:"F1", region:"Europe", date:"2026-11-25", source:"Formula1.com", lang:"en", premium:false,
+        url:"https://www.formula1.com/en/latest/article/fia-confirm-williams-minor-overspend-breach-in-2025-cost-cap-review.12rGorQ1pzc6aH0LX2WdLZ",
+        title:"Williams handed penalty for minor 2025 cost cap breach",
+        img:"https://paulhesketh76-max.github.io/apex-data/img/fallback-f1-0ff8e12cc2b4.jpg", imgAlt:"Formula 1 cars at night at Yas Marina, Abu Dhabi",
+        body:["The FIA has confirmed Williams committed an unintentional minor overspend breach of the 2025 cost cap — £627,000, or 0.48% over the limit — plus a procedural breach, while Alpine committed a procedural breach. Both teams entered Accepted Breach Agreements. Williams pays an undisclosed fine and takes a 1.5% cut in wind-tunnel and CFD testing over the next 12 months; the FIA found no evidence either team sought or gained any advantage."] },
+      { id:"wrc-skoda-rally1-kit-2027", series:"WRC", champ:"WRC", region:"Europe", date:"2026-11-25", source:"Autosport", lang:"en", premium:false,
+        url:"https://www.autosport.com/wrc/news/skoda-considers-wrc-rally1-update-kit-for-2027/10877650/",
+        title:"Skoda considers Rally1 kit for 2027 WRC step-up",
+        img:"https://paulhesketh76-max.github.io/apex-data/img/fallback-wrc-d042d9f4e187.jpg", imgAlt:"A rally car on a Spa Rally stage in Belgium",
+        body:["Skoda Motorsport is considering the FIA's €7,500 Rally1 update kit for its Fabia RS Rally2, which would put it in the WRC top class in 2027 with a 33mm turbo restrictor and a 10–15 horsepower gain. No decision has been made yet, and the car could not be ready for January's Rallye Monte-Carlo — Croatia in April is the likelier debut. M-Sport has already committed to three kitted Fiestas at Monte Carlo."] },
+      { id:"f1-academy-drive-further-standard-chartered", series:"F1 Academy", champ:"F1 Academy", region:"Europe", date:"2026-11-25", source:"F1 Academy", lang:"en", premium:false,
+        url:"https://www.f1academy.com/Latest/1SEUcvcgzhojxtkiuTTOKT/standard-chartered-and-f1-academy-launch-drive-further-financial-skills-initiative",
+        title:"Standard Chartered and F1 Academy launch 'Drive Further'",
+        img:"https://paulhesketh76-max.github.io/apex-data/img/fallback-f1-academy-6b2608542f12.jpg", imgAlt:"An F1 Academy car at speed",
+        body:["Standard Chartered and F1 Academy have launched 'Drive Further', a multi-year financial skills initiative to help female drivers navigate the financial and commercial side of a motorsport career. It combines virtual learning, in-person workshops and individual support, with training on financial planning, budgeting, sponsorship and investment — including an in-person workshop during Round 5 in Austin."] }
+    );
+
     /* Archive cutoff stays at 2026-11-20 — kept, never deleted, and
        nothing new crosses the line this run. */
     STORIES.forEach(function(s){ if(s.date <= "2026-11-20") s.archived = true; });
