@@ -5026,6 +5026,35 @@
       if(pi >= 0 && first >= 0 && pi > first){ var ps = STORIES.splice(pi, 1)[0]; STORIES.splice(first, 0, ps); }
     })();
 
+    /* Latest addition (RACER, 6 Dec, 14:37 GMT): Porsche retains
+       Wehrlein and Müller for its Formula E title defence. The
+       RACER lead photo was not retrievable, so it uses the feed's
+       existing fallback Formula E image. It sits directly below
+       the Piastri story (14:56 GMT) so newest-first order by
+       publish time is preserved. It is free, so the hero stays
+       with the latest Premium story. */
+
+    STORIES.push(
+      { id:"fe-porsche-retains-wehrlein-muller-2026", series:"Formula E", champ:"Formula E", region:"Europe", date:"2026-12-06", source:"RACER", lang:"en", premium:false,
+        url:"https://racer.com/2026/12/06/porsche-formula-e-team-retains-wehrlein-and-m-ller",
+        title:"Porsche retains Wehrlein and Müller for Formula E title defence",
+        img:"https://paulhesketh76-max.github.io/apex-data/img/fallback-formula-e-5ef7fc97ba78.jpg", imgAlt:"A Formula E car on a street circuit",
+        body:["Porsche has confirmed Pascal Wehrlein and Nico Müller will remain the drivers for its factory Formula E team for the new season. The confirmation, which had been expected, came at Porsche's Night of Champions on Saturday and marks a second consecutive season for the partnership.",
+        "Wehrlein joined Porsche in its second season and has won two drivers' titles with the team, including last season's, while Müller debuted with the team last year after a season with former customer team Andretti, replacing António Félix da Costa, and won his first race at the first Berlin E-Prix race. Porsche also won last season's manufacturers' championship, with Wehrlein taking three wins and Müller one.",
+        "Porsche also confirmed Ayhancan Güven will serve as its third driver while he races for customer team Fusion this season. Porsche will continue to supply Kiro with its new 975 RSE package, which succeeds the 99X Electric, while Andretti has switched to Nissan powertrains."] }
+    );
+
+    /* Same-date ordering: place the Porsche story directly after
+       the head of today's (2026-12-06) stories — the Piastri story
+       published at 14:56 GMT stays first, this one (14:37 GMT)
+       second. */
+    (function(){
+      var ni = -1, first = -1, i;
+      for(i = 0; i < STORIES.length; i++){ if(STORIES[i].id === "fe-porsche-retains-wehrlein-muller-2026"){ ni = i; break; } }
+      for(i = 0; i < STORIES.length; i++){ if(STORIES[i].date === "2026-12-06"){ first = i; break; } }
+      if(ni >= 0 && first >= 0 && ni !== first + 1){ var ns = STORIES.splice(ni, 1)[0]; if(ni < first) first -= 1; STORIES.splice(first + 1, 0, ns); }
+    })();
+
     var currentSeriesPage = null;
     var LOCK_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg>';
     function isPremium(s){ return !!s.premium; }
