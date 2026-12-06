@@ -4346,6 +4346,21 @@
         body:["Lola has gone all-rookie for Formula E's GEN4 era, pairing 2019 FIA Formula 3 champion and 2025 Indianapolis 500 polesitter Robert Shwartzman with 2026 Indy NXT runner-up Enzo Fittipaldi, grandson of two-time Formula 1 champion Emerson Fittipaldi. Team principal Mark Preston explained the thinking: with Lucas di Grassi retiring and the team wanting a younger generation, Lola chose two drivers with no Formula E race experience but proven adaptability. Shwartzman, who will also race for Peugeot in WEC in 2027, said the energy-management demands make Formula E very different from what he is used to, while Fittipaldi said the pair's friendship since their Ferrari Driver Academy days will help them develop the new Lola T004 together."] }
     );
 
+    /* ============ 30-minute refresh, 6 Dec 2026 (03:05 GMT) ============
+       One new verified story (The Race), free (not Premium), so
+       PREMIUM_IDS is unchanged and Premium stays at exactly 10
+       stories. The photo is the existing F1 fallback image already
+       used by other F1 stories. Standings and calendars are
+       unchanged. Archive cutoff stays at 2026-11-21: the story is
+       dated 2026-12-05, so nothing crosses the line. */
+    STORIES.push(
+      { id:"f1-three-factors-abu-dhabi-pecking-order-shake-up", series:"F1", champ:"F1", region:"Europe", date:"2026-12-05", source:"The Race", lang:"en", premium:false,
+        url:"https://www.the-race.com/formula-1/three-factors-behind-f1-abu-dhabi-pecking-order-shake-up/",
+        title:"Three factors behind F1's Abu Dhabi pecking order shake-up",
+        img:"https://paulhesketh76-max.github.io/apex-data/img/fallback-f1-0ff8e12cc2b4.jpg", imgAlt:"Formula 1 cars racing at Yas Marina, Abu Dhabi",
+        body:["McLaren's strong Friday pace proved misleading in Abu Dhabi qualifying — Oscar Piastri fifth, Lando Norris seventh — while overnight work at Brackley lifted Mercedes to second and third behind pole-sitter Isack Hadjar, and Ferrari made under-the-radar gains despite Charles Leclerc carrying a power-unit handicap on tired parts."] }
+    );
+
     var currentSeriesPage = null;
     var LOCK_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg>';
     function isPremium(s){ return !!s.premium; }
